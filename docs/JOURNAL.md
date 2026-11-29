@@ -10,6 +10,7 @@
 | 2026-11-29 | Restrict summarization models | Allow only Gemini Hydrogen or Gemini Neon for YouTube summaries. |
 | 2026-11-29 | Initialize local Git history | Track skills and project docs locally; leave separate notes untracked. |
 | 2026-11-29 | Connect GitHub repository | Publish committed skills and docs to the user-provided origin without including notes. |
+| 2026-11-29 | Track learning notes | Include all 19 existing notes in a local commit without changing their content. |
 
 ---
 
@@ -243,3 +244,36 @@
 3. Is the repository private? - No; GitHub reports it as public.
 
 **Next steps:** Confirm local HEAD matches `origin/main` after the push.
+
+## [2026-11-29] Track learning notes
+
+**What was done:** Prepared all 19 files under `notes` for version control: 15 crash-course notes and four YouTube summary/reasoning documents. Updated this journal and the handoff to reflect the expanded scope.
+
+**Why (problem / goal):** The user explicitly requested committing everything in `notes`, which had previously been left untracked.
+
+**Expected output:** A local commit containing all existing notes unchanged, with no remaining untracked notes.
+
+**Actual outcome:** The file inventory contains only Markdown and text documents. Targeted scans found no common credential patterns or confidentiality markers. Commit completion is checked after this record is saved and reported in the session; no push is included in this request.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Continue leaving notes untracked | Keeps them outside history | Does not satisfy the new request |
+| Commit all existing notes unchanged | Preserves the learning record | Existing content and old path references are retained |
+
+**Why this path:** The user expanded the commit scope to the whole notes directory. Editing or reorganizing the notes is unnecessary.
+
+**Trade-offs / risks:** A pattern scan is not an exhaustive security or factual review. The repository's origin is public, but this local commit is not automatically pushed.
+
+**Evidence:** File inventory: 19 documents; credential-pattern and confidentiality-marker searches returned no findings.
+
+**AI concepts demonstrated:** Preserving versioned summaries and reasoning documents creates a traceable learning record.
+
+**Interview talking point:** "I committed the original learning notes alongside the agent skills without silently rewriting the source material."
+
+**Likely follow-up questions:**
+1. Were the notes edited? - No; their existing contents are preserved.
+2. Were the notes pushed? - No; this request is handled as a local commit.
+3. Was their factual accuracy verified? - No; this task records existing documents, not a new content evaluation.
+
+**Next steps:** Push the notes commit when requested.

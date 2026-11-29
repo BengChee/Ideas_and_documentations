@@ -69,3 +69,10 @@ labels before treating the output quality as verified.
 - `origin` points to that public repository; the pre-push branch listing was empty.
 - Push scope remains committed skills, docs, and ignore rules; `notes` stays untracked.
 - Verify publication by comparing local HEAD with the remote `main` commit.
+
+## Update: notes included in Git (2026-11-29)
+
+- The user expanded the scope to all 19 existing files under `notes`.
+- Include the 15 crash-course notes and four YouTube documents unchanged.
+- This supersedes the earlier decision to leave notes untracked.
+- This request creates a local commit only; pushing the notes is a separate step.
