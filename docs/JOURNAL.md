@@ -9,6 +9,7 @@
 | 2026-11-29 | Restrict reasoning models | Allow only GPT-6 Astra or Claude Opus 5.5 for document analysis. |
 | 2026-11-29 | Restrict summarization models | Allow only Gemini Hydrogen or Gemini Neon for YouTube summaries. |
 | 2026-11-29 | Initialize local Git history | Track skills and project docs locally; leave separate notes untracked. |
+| 2026-11-29 | Connect GitHub repository | Publish committed skills and docs to the user-provided origin without including notes. |
 
 ---
 
@@ -209,3 +210,36 @@
 3. Were global Git settings changed? - No; author settings are repository-local.
 
 **Next steps:** Inspect the latest commit with `git log -1`; publishing requires a separate request.
+
+## [2026-11-29] Connect GitHub repository
+
+**What was done:** Configured `origin` as `https://github.com/BengChee/Ideas_and_documentations.git` following the user's explicit request to publish there.
+
+**Why (problem / goal):** Make the existing local skills and documentation available in the GitHub repository the user created.
+
+**Expected output:** Push local `main` to `origin/main` and establish upstream tracking, without force-pushing or including the untracked `notes` folder.
+
+**Actual outcome:** GitHub identified the destination as the public `BengChee/Ideas_and_documentations` repository. The initial remote branch listing was empty, and origin configuration succeeded. Push completion and remote commit identity are verified after this record is committed and reported in the session.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Push existing history normally | Preserves the reviewed initial commit | Publishes committed content and author metadata to a public repository |
+| Force-push or recreate history | Not needed | Risks replacing remote work |
+
+**Why this path:** The supplied destination has no branches and a normal push preserves the existing local history.
+
+**Trade-offs / risks:** The destination is public. Separate notes remain untracked. A credential-pattern check is not an exhaustive security audit.
+
+**Evidence:** `gh repo view` confirmed repository identity and visibility; `git ls-remote --heads` returned no branches; `git remote get-url origin` returned the supplied URL. No common credential patterns were found in committed skills and docs.
+
+**AI concepts demonstrated:** Publishing versioned agent instructions makes the documented workflow reproducible and inspectable.
+
+**Interview talking point:** "I published the reviewed skills with an explicit model policy and preserved the decision history, while leaving unrelated notes out."
+
+**Likely follow-up questions:**
+1. Was existing remote history replaced? - The pre-push remote branch listing was empty; no force-push is used.
+2. Were all local files uploaded? - No; only committed skills, docs, and ignore rules are in scope.
+3. Is the repository private? - No; GitHub reports it as public.
+
+**Next steps:** Confirm local HEAD matches `origin/main` after the push.
