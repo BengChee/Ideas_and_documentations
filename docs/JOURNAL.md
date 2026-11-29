@@ -12,6 +12,7 @@
 | 2026-11-29 | Connect GitHub repository | Publish committed skills and docs to the user-provided origin without including notes. |
 | 2026-11-29 | Track learning notes | Include all 19 existing notes in a local commit without changing their content. |
 | 2026-11-29 | Use Markdown for reasoning files | Rename the two reasoning notes to .md and set the skill's saved-output convention. |
+| 2026-11-29 | Remove generated reasoning notes | Commit the two existing deletions after explicit user confirmation. |
 
 ---
 
@@ -311,3 +312,36 @@
 3. Can a run overwrite the source? - No; the skill preserves sources and requires approval before overwriting an existing output.
 
 **Next steps:** Confirm the rename commit reaches `origin/main`.
+
+## [2026-11-29] Remove generated reasoning notes
+
+**What was done:** Recorded the pending deletion of both `notes\youtube\Reasoning_*.md` files and updated the handoff. The source summaries and `reason_documents` skill are retained.
+
+**Why (problem / goal):** The user requested committing pending changes and explicitly confirmed that both reasoning-file deletions should be committed and pushed.
+
+**Expected output:** A commit on `origin/main` removing only the two generated reasoning notes, with this accompanying task record.
+
+**Actual outcome:** Git reported exactly two pending file deletions before the documentation update. The user confirmed both. Commit and push results are verified after saving this record and reported in the session.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Restore the files | Retains generated analyses in the working tree | Contradicts the confirmed deletion request |
+| Commit the deletions | Matches the user's explicit choice | Notes are no longer present in the current tree |
+
+**Why this path:** Confirmation resolved whether the missing files were intended changes; earlier commits retain their contents.
+
+**Trade-offs / risks:** Existing journal entries describe historical files that are no longer in the current tree. The reason for removing the analyses was not specified.
+
+**Evidence:** Git status showed two deleted reasoning documents; the user answered true to committing and pushing both deletions.
+
+**AI concepts demonstrated:** Generated outputs can be removed independently of their source summaries and reusable generation skill.
+
+**Interview talking point:** "I confirmed potentially destructive changes before publishing them and preserved their history in Git."
+
+**Likely follow-up questions:**
+1. Were the source summaries removed? - No.
+2. Was the reasoning skill removed? - No.
+3. Can the old analyses be recovered? - Yes, from earlier commits.
+
+**Next steps:** Verify the deletion commit reaches `origin/main`.

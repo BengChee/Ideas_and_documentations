@@ -86,3 +86,11 @@ labels before treating the output quality as verified.
   destination is specified. Existing outputs are not overwritten without approval.
 - Earlier .txt filenames in this handoff and journal describe historical outputs.
 - The user requested committing and pushing this change to `origin/main`.
+
+## Update: generated reasoning notes removed (2026-11-29)
+
+- The user explicitly confirmed committing and pushing the deletion of both
+  `notes\youtube\Reasoning_*.md` documents.
+- Source YouTube summaries and the `reason_documents` skill remain.
+- Earlier commits retain the removed analyses; historical entries above describe
+  their previous creation and rename.
