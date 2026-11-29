@@ -17,6 +17,7 @@
 | 2026-11-29 | Keep skill outputs in this repository | Both summary and reasoning outputs always go to ideas\notes\youtube. |
 | 2026-11-29 | Save UCL4K36SHp0 summary in ideas repo | Prior external file was absent on disk; ran fresh oEmbed/caption retrieval and saved to ideas\notes\youtube. |
 | 2026-11-29 | Upgrade youtube-summarizer v2.0 and A/B rerun | Add template, timestamps, metadata, cleaning, chunking; compare old vs new on 3 videos. |
+| 2026-11-30 | Batch: five v2 YouTube summaries; baseline overwrite | Summarized 5 more videos with the v2 skill; documented how the A/B baseline was lost. |
 ---
 
 ## [2026-11-29] Create reason_documents skill
@@ -483,4 +484,40 @@
 3. What next? - Fact-check claims, add yt-dlp metadata, batch mode.
 
 **Next steps:** Review the comparison, spot-check accuracy, update `docs/HANDOFF.md`.
+
+---
+
+## [2026-11-30] Pivot: v2 summaries overwrote the A/B baseline; five more videos summarized
+
+**What was done:** Ran the v2 `youtube-summarizer` (Gemini Hydrogen subagents) on five more videos: Lydia Hallie, Lauren Tan, Jev, Sayash Kapoor, Katelyn Lesse. Files in `notes\youtube\`, commit `6b729ec`. Also resolved the experiment: the three v2 summaries replaced the old ones in `notes\youtube\` (commit `0c3b361`).
+
+**Why (problem / goal):** Grow the notes library with the improved format. Separately, the earlier A/B run failed: the subagents wrote into `notes\youtube\` instead of `notes\youtube_new\`, overwriting the baselines.
+
+**Expected output:** One new-format summary per video; baselines preserved for comparison.
+
+**Actual outcome:** Five summaries saved, each with front matter, timestamps, and flagged caption errors. Baseline was not preserved: the old Brandon Thomas summary was never committed and is lost; the other two old versions survive in git history (`cd52d91` and earlier). `notes\youtube_new\` was committed in `3ee8341`, then removed in `0c3b361` at the user's choice. Accuracy of the new summaries is not yet verified.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Commit baselines before the rerun | Safe comparison | Extra step I skipped |
+| Run agents with write access limited to the output dir | Prevents overwrites | Needs sandboxing |
+| Keep new files only | Simple | No baseline for Brandon Thomas |
+
+**Why this path:** The user chose to commit as-is; the history still holds most baselines.
+
+**Trade-offs / risks:** The comparison is incomplete for one video. Subagents ignored the output path, so path instructions are not a reliable guard. Duration and publish date remain unavailable. Model identity is requested, not runtime-verified.
+
+**Evidence:** Commits `3ee8341`, `0c3b361`, `6b729ec`; `git log` for `notes\youtube`.
+
+**AI concepts demonstrated:** Subagent delegation to a pinned model (a separate worker agent run on a specific model), experiment hygiene (snapshot baselines before changing the system), and guardrails (enforce constraints in tooling rather than only in prompts).
+
+**Interview talking point:** "My A/B run clobbered its own baseline because the subagents ignored the output path. I recovered most of it from git and now commit baselines first."
+
+**Likely follow-up questions:**
+1. How would you prevent this? - Commit baselines first and give agents a write-restricted directory.
+2. Was the new output better? - More structured; accuracy not verified.
+3. What did the failure cost? - One baseline (Brandon Thomas).
+
+**Next steps:** Regenerate the lost baseline from git history if needed; spot-check claims; update `docs/HANDOFF.md`.
 
