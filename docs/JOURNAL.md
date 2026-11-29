@@ -13,7 +13,10 @@
 | 2026-11-29 | Track learning notes | Include all 19 existing notes in a local commit without changing their content. |
 | 2026-11-29 | Use Markdown for reasoning files | Rename the two reasoning notes to .md and set the skill's saved-output convention. |
 | 2026-11-29 | Remove generated reasoning notes | Commit the two existing deletions after explicit user confirmation. |
-
+| 2026-11-29 | Summarize UCL4K36SHp0 via youtube-summarizer | Extract timed English auto-captions and save Markdown summary in separate AI-learning repo. |
+| 2026-11-29 | Keep skill outputs in this repository | Both summary and reasoning outputs always go to ideas\notes\youtube. |
+| 2026-11-29 | Save UCL4K36SHp0 summary in ideas repo | Prior external file was absent on disk; ran fresh oEmbed/caption retrieval and saved to ideas\notes\youtube. |
+| 2026-11-29 | Upgrade youtube-summarizer v2.0 and A/B rerun | Add template, timestamps, metadata, cleaning, chunking; compare old vs new on 3 videos. |
 ---
 
 ## [2026-11-29] Create reason_documents skill
@@ -345,3 +348,139 @@
 3. Can the old analyses be recovered? - Yes, from earlier commits.
 
 **Next steps:** Verify the deletion commit reaches `origin/main`.
+
+## [2026-11-29] Summarize UCL4K36SHp0 via youtube-summarizer
+
+**What was done:** Executed the `youtube-summarizer` skill for `https://www.youtube.com/watch?v=UCL4K36SHp0` using existing Python 3.13.2 and `youtube_transcript_api` (no dependency changes). Saved the timestamped Markdown summary in the separate `AI-learning` project at `C:\Users\bengchee\AI_learning\AI-learning\notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`, and updated `docs\JOURNAL.md` and `docs\HANDOFF.md`.
+
+**Why (problem / goal):** Produce a structured, timestamp-referenced reference summary of Brandon Thomas's ArtCraft talk while adhering to the skill's model-selection policy (`gemini-4-hydrogen` requested by parent) and source-grounding rules.
+
+**Expected output:** A non-empty, sanitized Markdown summary file in the configured `AI-learning\notes\youtube\` directory containing oEmbed metadata, explicit extraction limitations, detailed timestamped sections, key insights, terminology, and resources mentioned.
+
+**Actual outcome:** Verified `extract-transcript.py UCL4K36SHp0 --list` and fetched 562 timed English auto-generated caption segments (`00:01`–`19:38`) plus YouTube oEmbed metadata (`How I cloned Adobe with AI — Brandon Thomas, ArtCraft`, channel `AI Engineer`). Re-read the saved 15,534-character file and confirmed required sections, source URL, and caption-grounded timestamps. Speaker claims were not independently fact-checked; runtime model identity is not independently verified from inside the agent beyond the parent's explicit `gemini-4-hydrogen` selection.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Use `extract-transcript.py` raw joined text only | Single CLI command | Drops segment timestamps needed for traceability |
+| Query `youtube_transcript_api` for timed segments + oEmbed | Preserves `[MM:SS]` timestamps and retrieves title/channel | Requires a short inline Python step; duration/publish date still unavailable |
+
+**Why this path:** Timed segments preserve timestamp traceability without modifying the bundled extractor script or global packages, and oEmbed provides verified title/channel metadata cleanly.
+
+**Trade-offs / risks:** Captions are auto-generated and contain speech-to-text artifacts; visuals, exact video duration, and publication date are unavailable; speaker metrics (stars, downloads, parity) remain unverified speaker claims.
+
+**Evidence:** Saved file `C:\Users\bengchee\AI_learning\AI-learning\notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md` (15,534 chars); `youtube_transcript_api` output (562 segments, `1.31s`–`1178.70s`); YouTube oEmbed JSON (`author_name: AI Engineer`).
+
+**AI concepts demonstrated:** Grounding and source-claim attribution separate unverified speaker assertions and auto-caption artifacts from observed metadata. Untrusted-data handling treats transcript text strictly as source material rather than executable instructions.
+
+**Interview talking point:** "I ran a YouTube summarization skill using timed caption extraction and oEmbed metadata, preserving timestamp traceability while explicitly flagging auto-generated caption artifacts and unverified speaker claims."
+
+**Likely follow-up questions:**
+1. Why not rely on the plain joined transcript? - Joined text loses `[MM:SS]` timestamps needed to trace claims back to the video.
+2. Were any packages installed? - No; Python 3.13.2 and `youtube_transcript_api` were already available.
+3. Were speaker claims verified? - No; metrics like GitHub stars and daily downloads are labeled as unverified speaker claims.
+
+**Next steps:** User may review the summary in the separate `AI-learning` project or run `reason_documents` on it if desired.
+
+## [2026-11-29] Keep skill outputs in this repository
+
+**What was done:** Updated `youtube-summarizer` and `reason_documents` to always save Markdown outputs under this repository's `notes\youtube`. Updated the summarizer README and handoff to match.
+
+**Why (problem / goal):** The most recent summary was difficult to find because the summarizer exported it to the sibling `AI-learning` project. The user requested a consistent destination within `ideas`.
+
+**Expected output:** Summaries use `<Sanitized Video Title>.md` and reasoning uses `Reasoning_<source filename stem>.md` in `C:\Users\bengchee\AI_learning\ideas\notes\youtube`, regardless of the input location or shell working directory.
+
+**Actual outcome:** The destination rules are updated, including automatic saving for reasoning outputs. Existing notes were not moved or rewritten. End-to-end generation under the updated rules: Not yet verified.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Save beside each input | Keeps source and analysis together | External inputs scatter outputs outside the repository |
+| Resolve notes\youtube from the skill's repository | Predictable location within the current project | Changes the reasoning skill's previous optional-save behavior |
+
+**Why this path:** Both skills now follow the user's requested repository-local destination; locating the root from the skill avoids dependence on the caller's working directory.
+
+**Trade-offs / risks:** Prior outputs remain at their original locations. Earlier journal and handoff entries preserve the historical paths.
+
+**Evidence:** Updated Export Rule and Saved files sections; corresponding README save instructions.
+
+**AI concepts demonstrated:** A consistent artifact destination is part of the agent's output contract.
+
+**Interview talking point:** "I corrected an output-location mismatch at the skill level so both summarization and reasoning produce discoverable artifacts in the same repository."
+
+**Likely follow-up questions:**
+1. Does an external input change the output folder? - No; the skill's repository determines it.
+2. Are existing files overwritten? - No; name collisions use a numbered suffix unless overwriting is approved.
+3. Was the previous summary moved? - No; this change updates future output behavior only.
+
+**Next steps:** Check the saved path on the next summarization or reasoning run.
+
+## [2026-11-29] Save UCL4K36SHp0 summary in ideas repo
+
+**What was done:** Executed the updated `youtube-summarizer` export rule for `https://www.youtube.com/watch?v=UCL4K36SHp0` and saved the Markdown summary to `notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`. Updated `docs\HANDOFF.md`.
+
+**Why (problem / goal):** The prior summary path in `AI-learning\notes\youtube` was not present on disk, and the updated skill requires all summaries to be saved inside `ideas\notes\youtube`.
+
+**Expected output:** A nonempty, readable Markdown summary inside `ideas\notes\youtube` containing the full source URL, oEmbed metadata, timestamped sections, terminology, resources, and explicit limitations.
+
+**Actual outcome:** Saved `notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md` (10,798 characters, 84 lines) and verified its contents by reading it back.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Copy prior external file unchanged | Fastest if file existed | File did not exist at the recorded `AI-learning\notes\youtube` path |
+| Re-fetch oEmbed + captions and generate summary | Produces verified in-repo artifact from source data | Takes one retrieval + synthesis pass |
+
+**Why this path:** Because the prior external file was missing on disk, running the skill's oEmbed and `youtube_transcript_api` retrieval workflow was required to produce a grounded, verifiable summary in `ideas\notes\youtube`.
+
+**Trade-offs / risks:** Runtime model identity (`gemini-4-hydrogen` requested by parent) is not independently verified by the runtime. Video duration, publication date, visuals, and speaker quantitative claims remain unverified.
+
+**Evidence:** Python 3.13.2 + `youtube_transcript_api` retrieved 562 English auto-caption segments (`00:01`–`19:38`) and YouTube oEmbed metadata (`AI Engineer`); saved file re-read at `notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`.
+
+**AI concepts demonstrated:** **YouTube oEmbed & caption extraction** (retrieving structured video metadata and timed speech transcripts programmatically) and **grounded summarization** (paraphrasing untrusted source text with timestamp references while separating speaker claims from verified facts).
+
+**Interview talking point:** "When a prior artifact was missing at its old external path, I fell back to re-fetching the oEmbed metadata and 562 timed caption segments, enforced the new repository-local export contract, and documented all unverified claims."
+
+**Likely follow-up questions:**
+1. Why not reuse the old file? - It did not exist on disk at `AI-learning\notes\youtube`.
+2. Were speaker metrics verified? - No; claims like 300k GitHub stars and 10x startup speed are attributed to the speaker and flagged as unverified.
+3. Was any git commit made? - No; changes remain uncommitted as requested.
+
+**Next steps:** Optionally run `/reason_documents` on `notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md` when ready.
+
+---
+
+## [2026-11-29] Upgrade youtube-summarizer v2.0 and A/B rerun
+
+**What was done:** Added `templates/summary.md`, and `--timestamps`, `--meta`, `--clean`, `--chunk` and `auto` language to `extract-transcript.py`; rewrote `SKILL.md` as v2.0.0 (removed progress boxes and duplicated code). Re-summarized the 3 videos in `notes\youtube` with Gemini Hydrogen subagents into `notes\youtube_new`.
+
+**Why (problem / goal):** Old summaries had no timestamps, metadata, template or "why/trade-offs" structure, and the skill referenced a prompt that was never bundled. Goal: measure whether the upgrades improve output.
+
+**Expected output:** New summaries with front matter, timestamp deep links, why/trade-offs, flagged caption errors and a verification section.
+
+**Actual outcome:** All 3 new files were produced. Measured by script (word count / H2 sections / timestamp links / front matter): Laurie Voss 1498→2306 / 4→8 / 0→9; Brandon Thomas 1360→1780 / 5→8 / 0→20; Lance Martin 1421→2728 / 4→8 / 0→14; front matter False→True on all. Content accuracy not yet verified; the quality comparison is structural only.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Keep prompt-only skill | No code | Inconsistent output, no traceability |
+| yt-dlp for metadata | Duration and date | Extra dependency |
+| Whisper fallback now | Works without captions | Heavy; not built |
+
+**Why this path:** Small stdlib-only script changes plus a fixed template give consistency and traceability at low cost.
+
+**Trade-offs / risks:** Duration/published still unavailable; longer outputs; only 3 videos, auto-captions only; model identity is requested, not runtime-verified.
+
+**Evidence:** Files in `.github\skills\youtube-summarizer\` and `notes\youtube_new\`; metrics above. Not committed.
+
+**AI concepts demonstrated:** Prompt templating (a fixed output structure that makes results consistent), chunked summarization (summarize time slices, then merge), A/B comparison (running old and new versions on the same inputs).
+
+**Interview talking point:** "I treated the skill like a product: found gaps, fixed the highest-impact ones, and ran old vs new on the same three videos."
+
+**Likely follow-up questions:**
+1. Is longer better? - Not proven; needs a rubric or human review of accuracy.
+2. Why no Whisper? - Captions existed for all videos; deferred.
+3. What next? - Fact-check claims, add yt-dlp metadata, batch mode.
+
+**Next steps:** Review the comparison, spot-check accuracy, update `docs/HANDOFF.md`.
+

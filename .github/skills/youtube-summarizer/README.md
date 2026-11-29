@@ -25,7 +25,7 @@ The **youtube-summarizer** skill automates the extraction of YouTube video trans
 - ⚡ **Error handling** - Clear messages for all failure scenarios
 - 🛠️ **Dependency management** - Offers to install requirements automatically
 - 📊 **Progress gauge** - Visual processing tracker across all steps
-- 💾 **Flexible save options** - Summary-only, summary+transcript, or transcript-only (NEW v1.2.0)
+- 💾 **Repository-local output** - Markdown summaries are always saved in this repository's `notes\youtube`
 
 ---
 
@@ -288,13 +288,12 @@ Possible reasons:
 
 ### Q: Can I save the summary to a file?
 
-**A:** Yes! After the summary is generated, the skill offers flexible save options:
-- **Summary only** - Markdown file with structured summary
-- **Summary + transcript** - Markdown file with summary and raw transcript appended
-- **Transcript only** - Plain text file with raw transcript (NEW in v1.2.0)
-- **Display only** - No files saved, summary shown in terminal
-
-Files are saved as `resumo-{VIDEO_ID}-{YYYY-MM-DD}.md` (summary) or `transcript-{VIDEO_ID}-{YYYY-MM-DD}.txt` (transcript-only).
+**A:** Every generated summary is saved automatically as
+`notes\youtube\<Sanitized Video Title>.md` relative to the repository containing
+this skill. In this checkout, that is
+`C:\Users\bengchee\AI_learning\ideas\notes\youtube`.
+Existing files are preserved using a numbered suffix unless overwriting is
+approved. The full saved path is reported after writing.
 
 ### Q: When should I save just the transcript?
 

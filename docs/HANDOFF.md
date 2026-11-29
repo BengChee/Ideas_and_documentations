@@ -94,3 +94,45 @@ labels before treating the output quality as verified.
 - Source YouTube summaries and the `reason_documents` skill remain.
 - Earlier commits retain the removed analyses; historical entries above describe
   their previous creation and rename.
+
+## Update: YouTube summary UCL4K36SHp0 (2026-11-29)
+
+- Executed `youtube-summarizer` for `https://www.youtube.com/watch?v=UCL4K36SHp0`
+  with parent-requested model `gemini-4-hydrogen` (runtime model identity not
+  independently verified from within the agent).
+- Reused existing Python 3.13.2 and `youtube_transcript_api`; no dependency
+  changes were made.
+- Saved output in the separate `AI-learning` project:
+  `C:\Users\bengchee\AI_learning\AI-learning\notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`.
+- Verified oEmbed metadata (`AI Engineer`), 562 timed English auto-generated
+  caption segments (`00:01`–`19:38`), and re-read the saved summary.
+- Duration, publication date, visuals, and speaker quantitative claims remain
+  unavailable or unverified. No git commit or push was performed.
+
+## Update: repository-local skill outputs (2026-11-29)
+
+- Both `youtube-summarizer` and `reason_documents` now always save Markdown
+  outputs in `C:\Users\bengchee\AI_learning\ideas\notes\youtube`.
+- Resolve `notes\youtube` from the repository containing the skill, not from
+  the input document or shell working directory.
+- Summary filenames remain `<Sanitized Video Title>.md`; reasoning filenames
+  remain `Reasoning_<source filename stem>.md`.
+- This supersedes optional reasoning saves and the earlier external destination.
+- The Adobe summary above has not been moved; it remains at its recorded path.
+- End-to-end generation with these updated paths: Not yet verified.
+
+## Update: YouTube summary UCL4K36SHp0 saved in ideas (2026-11-29)
+
+- Executed `youtube-summarizer` for `https://www.youtube.com/watch?v=UCL4K36SHp0`
+  with parent-requested model `gemini-4-hydrogen` (runtime model identity not
+  independently verified).
+- Checked for the prior external file at
+  `C:\Users\bengchee\AI_learning\AI-learning\notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`;
+  it did not exist on disk, so oEmbed metadata and 562 English auto-caption
+  segments (`00:01`–`19:38`) were freshly retrieved via Python 3.13.2 and
+  `youtube_transcript_api`.
+- Saved the new summary inside this repository at
+  `C:\Users\bengchee\AI_learning\ideas\notes\youtube\How I cloned Adobe with AI — Brandon Thomas, ArtCraft.md`
+  (10,798 characters, 84 lines) and verified by re-reading.
+- Duration, publication date, visuals, and speaker quantitative claims remain
+  unavailable or unverified. No git commit or push was performed.
