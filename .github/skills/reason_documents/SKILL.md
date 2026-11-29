@@ -46,6 +46,19 @@ model settings or add an undocumented frontmatter field to implement this rule.
   YouTube link, ask for the existing summary.
 - Return the explanation in the conversation. Save a separate file only if asked.
 
+## Saved files
+
+When asked to save the explanation, use Markdown (`.md`), not `.txt`.
+For a local source document, default to `Reasoning_<source filename stem>.md`
+in the same directory, unless the user specifies a different destination.
+For example, `Talk summary.md` produces `Reasoning_Talk summary.md`.
+For pasted input, use a descriptive, filesystem-safe title with the same
+`Reasoning_` prefix and `.md` extension in the requested directory.
+
+Use Markdown headings, lists, and footnotes for readable, source-linked output.
+Preserve the source document. Never overwrite an existing output without the
+user's approval; use a numbered suffix before `.md` for a new output instead.
+
 ## Analysis process
 
 1. Read the supplied material in full when possible. For a document too large to

@@ -76,3 +76,13 @@ labels before treating the output quality as verified.
 - Include the 15 crash-course notes and four YouTube documents unchanged.
 - This supersedes the earlier decision to leave notes untracked.
 - This request creates a local commit only; pushing the notes is a separate step.
+
+## Update: Markdown reasoning files (2026-11-29)
+
+- The notes commit was subsequently pushed; local and remote main matched before this change.
+- Renamed both `notes\youtube\Reasoning_*.txt` files to `.md`, preserving their contents.
+- `.github\skills\reason_documents\SKILL.md` now saves reasoning as
+  `Reasoning_<source filename stem>.md` beside the source unless another
+  destination is specified. Existing outputs are not overwritten without approval.
+- Earlier .txt filenames in this handoff and journal describe historical outputs.
+- The user requested committing and pushing this change to `origin/main`.

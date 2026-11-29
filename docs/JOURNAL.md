@@ -11,6 +11,7 @@
 | 2026-11-29 | Initialize local Git history | Track skills and project docs locally; leave separate notes untracked. |
 | 2026-11-29 | Connect GitHub repository | Publish committed skills and docs to the user-provided origin without including notes. |
 | 2026-11-29 | Track learning notes | Include all 19 existing notes in a local commit without changing their content. |
+| 2026-11-29 | Use Markdown for reasoning files | Rename the two reasoning notes to .md and set the skill's saved-output convention. |
 
 ---
 
@@ -277,3 +278,36 @@
 3. Was their factual accuracy verified? - No; this task records existing documents, not a new content evaluation.
 
 **Next steps:** Push the notes commit when requested.
+
+## [2026-11-29] Use Markdown for reasoning files
+
+**What was done:** Renamed both `notes\youtube\Reasoning_*.txt` documents to `.md` without rewriting their content. Updated `.github\skills\reason_documents\SKILL.md` to save future reasoning documents as `Reasoning_<source filename stem>.md`, and updated the handoff.
+
+**Why (problem / goal):** The user requested Markdown reasoning files, a matching skill update, and a commit pushed to `origin/main`.
+
+**Expected output:** Two .md reasoning documents, no remaining Reasoning_*.txt files in the repository, and a Markdown save convention in the skill.
+
+**Actual outcome:** Git identified both renames as 100% identical; no old Reasoning_*.txt paths remain in the index, and exactly two Reasoning_*.md paths are staged. The staged whitespace check passed and the Markdown naming instruction was confirmed. Git publication is checked after committing. Generating a new explanation under the updated save rule: Not yet verified.
+
+**Alternatives considered:**
+| Option | Pros | Cons |
+|---|---|---|
+| Rename only existing documents | Minimal change | Future skill runs could still produce .txt files |
+| Rename and update the skill | Aligns existing files and future output conventions | Does not reformat or reevaluate existing analysis |
+
+**Why this path:** It addresses both parts of the request while preserving the original reasoning content and model restrictions.
+
+**Trade-offs / risks:** Historical journal entries retain the filenames used at the time. Existing notes keep their original text formatting; future saved outputs should use Markdown headings, lists, and footnotes.
+
+**Evidence:** Renamed documents under `notes\youtube`; the skill's new Saved files section.
+
+**AI concepts demonstrated:** Consistent output conventions make generated artifacts easier to navigate and reuse.
+
+**Interview talking point:** "I aligned the existing reasoning artifacts and the skill's future output contract without regenerating or changing the analysis."
+
+**Likely follow-up questions:**
+1. Did the analysis change? - No; only the filename extensions changed.
+2. Will future outputs use Markdown? - The skill now explicitly requires .md saved outputs.
+3. Can a run overwrite the source? - No; the skill preserves sources and requires approval before overwriting an existing output.
+
+**Next steps:** Confirm the rename commit reaches `origin/main`.
