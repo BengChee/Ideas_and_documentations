@@ -51,8 +51,6 @@ model settings or add an undocumented frontmatter field to implement this rule.
 
 Always save the explanation as Markdown (`.md`), not `.txt`, in `notes\youtube`
 inside the repository containing this skill. Create the directory if needed.
-In this checkout, the output directory is
-`C:\Users\bengchee\AI_learning\ideas\notes\youtube`.
 Resolve it from this skill's repository root, not the shell's working directory
 or the source document's location. Do not save in the sibling `AI-learning` project.
 

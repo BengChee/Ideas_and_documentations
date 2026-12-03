@@ -9,3 +9,7 @@ __pycache__/
 *.py[cod]
 node_modules/
 dist/
+# junctions to .github/skills; git would store them as duplicate copies
+.claude/skills/
+
+.github/scripts/.sync_cache/

@@ -12,21 +12,18 @@ date_added: "2026-02-27"
 
 ## Required model
 
-Generate summaries only with **Gemini Hydrogen** (`gemini-4-hydrogen`) or
-**Gemini Neon** (`gemini-4-neon`).
+Generate summaries only with **Claude Opus 5.5** (`claude-opus-5-5`).
 
-- If the current agent's model is explicitly known to be either allowed model,
-  do the work directly. Do not delegate merely to change between them.
+- If the current agent's model is explicitly known to be Opus 5.5, do the work
+  directly.
 - Otherwise, delegate the summarization workflow to one capable subagent with
-  explicit `model: "gemini-4-hydrogen"` in the task call. Use
-  `model: "gemini-4-neon"` if the user requests Neon or Hydrogen is unavailable.
-  Pass this skill's instructions, the video URL or available transcript, and
-  any requested output paths.
+  explicit `model: "opus"` in the task call. Pass this skill's instructions, the
+  video URL or available transcript, and any requested output paths.
 - Do not use `auto`, inherit an unknown model, or silently substitute another
-  model. If neither allowed model can be selected, stop and explain the blocker.
-  The user can select `/model gemini-4-hydrogen` or `/model gemini-4-neon` and retry.
-- A delegated agent already on an allowed model must do the work itself rather
-  than creating another model-selection delegate.
+  model. If Opus 5.5 cannot be selected, stop and explain the blocker.
+  The user can select `/model opus` and retry.
+- A delegated agent already on Opus 5.5 must do the work itself rather than
+  creating another model-selection delegate.
 - Distinguish a requested model from a runtime-confirmed model. Do not claim
   runtime verification without runtime evidence.
 
