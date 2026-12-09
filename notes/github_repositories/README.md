@@ -1,6 +1,6 @@
 # GitHub starred repositories: skills & agents overview
 
-Captured 2026-12-03 from 5 GitHub star lists (updated 2026-12-09). Each list has its own folder; each repo note has a summary, a mermaid diagram and every skill/agent with its description.
+Captured 2026-12-03 from 6 GitHub star lists (updated 2026-12-09). Each list has its own folder; each repo note has a summary, a mermaid diagram and every skill/agent with its description.
 
 Skill counts exclude translated copies, tests and per-tool duplicates. Where a repo's skills/agents only help maintain that repo (archify, REA, career-ops agents), its summary says so.
 
@@ -13,6 +13,7 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | [UI/UX, diagrams & design](uiux-diagram-design/README.md) | 12 | 33 | 9 |
 | [Saving tokens & agent workflows](save-tokens/README.md) | 7 | 230 | 46 |
 | [Research & understanding](research-and-understanding/README.md) | 13 | 61 | 18 |
+| [AI learning](ai-learning/README.md) | 0 | 0 | 0 |
 
 ## When to use what
 
@@ -126,5 +127,7 @@ flowchart LR
     research_and_understanding_Game_Anything["HKUDS/Game-Anything"]
     research_and_understanding_yt_dlp["yt-dlp/yt-dlp"]
     research_and_understanding_Handy["cjpais/Handy"]
+  end
+  subgraph ai_learning["AI learning"]
   end
 ```
