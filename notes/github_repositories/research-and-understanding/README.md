@@ -17,3 +17,5 @@
 | [NiazMorshed2007/reanimate](reanimate.md) | Reverse-engineers an animation you like (from a live site, a screen recording, an mp4, a gif or a Lottie file) and rebuilds it in your codebase, then films the… | 1 | 0 |
 | [ibelick/ui-skills](ui-skills.md) | "Skills for Design Engineers": a registry and site (ui-skills.com) for UI skills (baseline UI, motion and others), rather than skills stored in this repo. You b… | 0 | 0 |
 | [HKUDS/Game-Anything](Game-Anything.md) | "Play Games. Learn Anything." A harness of 35 skills that has a coding agent build an original browser game whose outcomes follow the real rules of a subject (B… | 35 | 0 |
+| [yt-dlp/yt-dlp](yt-dlp.md) | A feature-rich command-line audio/video downloader supporting thousands of sites, with format selection, subtitles, SponsorBlock and post-processing. A CLI, not… | 0 | 0 |
+| [cjpais/Handy](Handy.md) | A free, open-source, offline speech-to-text desktop app: press a shortcut, speak, and the text is pasted into any field (Whisper or Parakeet V3). An app, not a s… | 0 | 0 |
