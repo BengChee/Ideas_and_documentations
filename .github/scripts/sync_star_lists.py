@@ -5,14 +5,15 @@ Removed    -> flagged only (report file + popup), notes are kept.
 Tracked lists = the subfolders that already exist under notes/github_repositories.
 Run: python .github/scripts/sync_star_lists.py [--dry-run]
 """
-import base64, ctypes, datetime, json, pathlib, re, subprocess, sys
+import base64, ctypes, datetime, json, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NOTES = ROOT / "notes" / "github_repositories"
 CACHE = ROOT / ".github" / "scripts" / ".sync_cache"
 REPORT = NOTES / "sync-report.md"
-GH = r"C:\Program Files\GitHub CLI\gh.exe"
-CLAUDE = r"C:\Users\pc\AppData\Roaming\npm\claude.cmd"
+# PATH first (CI / Linux), then the local Windows installs
+GH = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
+CLAUDE = shutil.which("claude") or r"C:\Users\pc\AppData\Roaming\npm\claude.cmd"
 USER = "lycheebeng"
 MAX_SKILL_FILES = 40  # shortcut: frontmatter capped per repo, raise if huge repos need exact descriptions
 
@@ -118,10 +119,12 @@ def main():
         if r.returncode:
             report += f"\n\nClaude failed (exit {r.returncode}); notes for added repos were NOT written. Rerun the script."
 
-    if not dry:
+    # only on change, so a quiet scheduled run leaves no diff (and opens no PR)
+    if not dry and (added or removed or missing_lists):
         REPORT.write_text(report + "\n", encoding="utf-8")
-        if added or removed or missing_lists:
-            notify(report)
+        notify(report)
+    if not dry and added and r.returncode:
+        sys.exit(1)  # fail the CI job instead of opening a PR without notes
 
 
 if __name__ == "__main__":
