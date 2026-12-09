@@ -13,7 +13,7 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | [UI/UX, diagrams & design](uiux-diagram-design/README.md) | 12 | 33 | 9 |
 | [Saving tokens & agent workflows](save-tokens/README.md) | 7 | 230 | 46 |
 | [Research & understanding](research-and-understanding/README.md) | 13 | 61 | 18 |
-| [AI learning](ai-learning/README.md) | 0 | 0 | 0 |
+| [AI learning](ai-learning/README.md) | 8 | 43 | 0 |
 
 ## When to use what
 
@@ -59,6 +59,11 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | Scraping a hard website | Scrapling |
 | How does this app or binary work inside | REA |
 | Learning how LLMs are trained | nanochat; MarkTechStation VideoCode for MCP / A2A / RAG code |
+| Learning AI engineering with an agent as tutor | ai-engineering-from-scratch (`start-learning`, `learn`, `check-understanding`), janestreet `socratic-tutor` |
+| A beginner AI curriculum or agent tutorials | AI-For-Beginners, GenAI_Agents, awesome-agentic-ai-zh |
+| Design checklists for agent context, tools, memory, RAG, eval | ai-agent-book skills |
+| Learning Claude Code with exercises | ai-coding-crash-course |
+| System design interview prep | system-design-primer |
 | Writing a new skill | anthropic `skill-creator`, superpowers `writing-skills`, mattpocock `writing-for-agents` |
 
 ## Map
@@ -129,5 +134,13 @@ flowchart LR
     research_and_understanding_Handy["cjpais/Handy"]
   end
   subgraph ai_learning["AI learning"]
+    ai_learning_ai_engineering_from_scratch["rohitg00/ai-engineering-from-scratch"]
+    ai_learning_AI_For_Beginners["microsoft/AI-For-Beginners"]
+    ai_learning_ai_agent_book["bojieli/ai-agent-book"]
+    ai_learning_GenAI_Agents["NirDiamant/GenAI_Agents"]
+    ai_learning_awesome_agentic_ai_zh["WenyuChiou/awesome-agentic-ai-zh"]
+    ai_learning_ai_coding_crash_course["ai-hero-dev/ai-coding-crash-course"]
+    ai_learning_system_design_primer["donnemartin/system-design-primer"]
+    ai_learning_agent_skills["janestreet/agent_skills"]
   end
 ```
