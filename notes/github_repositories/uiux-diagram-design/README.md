@@ -16,3 +16,5 @@
 | [21st-dev/magic-mcp](magic-mcp.md) | 21st MCP: search and pull 10,000+ React/Tailwind components, logos as SVG, and (paid) AI UI generation from your editor. Needs an API key. | 1 | 0 |
 | [lucasmarkes/hairline](hairline.md) | 33 isometric line figures that react to the pointer (React or plain DOM), plus skills to draw new ones or convert your SVGs. | 2 | 0 |
 | [tt-a1i/archify](archify.md) | Turns an idea, question, plan or repo into an interactive, explorable HTML visual. It has 10 diagram types, architecture diagnosis, story walkthroughs with vide… | 6 | 0 |
+| [VoltAgent/awesome-design-md](awesome-design-md.md) | A curated collection of DESIGN.md files (134 at capture) that analyse the design systems of well-known sites (Anthropic, Vercel, Stripe, Linear and many more):… | 0 | 0 |
+| [microsoft/playwright](playwright.md) | Microsoft's web automation and testing framework: one API driving Chromium, Firefox and WebKit. It comes as a test runner (Playwright Test), a library, a CLI fo… | 11 | 3 |

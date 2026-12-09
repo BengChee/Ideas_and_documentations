@@ -16,3 +16,5 @@
 | [multica-ai/andrej-karpathy-skills](andrej-karpathy-skills.md) ✅ | One guideline skill (also shipped as a CLAUDE.md) built from Karpathy's observations of LLM coding mistakes. It says: don't assume silently, surface trade-offs,… | 1 | 0 |
 | [obra/superpowers](superpowers.md) ✅ | Jesse Vincent's complete development method for coding agents. It runs brainstorm, plan, subagent-driven execution, TDD, systematic debugging, code review and f… | 15 | 0 |
 | [tirth8205/code-review-graph](code-review-graph.md) | A local code knowledge graph built with Tree-sitter and kept up to date by hooks. Over MCP it gives the agent a small review context: callers, dependents, tests… | 8 | 0 |
+| [blader/napkin](napkin.md) | A per-repo runbook the agent keeps for itself. It records its own mistakes, your corrections and what worked in `.claude/napkin.md`, reads it at the start of ev… | 1 | 0 |
+| [danyuchn/first-principles-skill](first-principles-skill.md) | A first-principles thinking skill (a fork of tt-a1i/first-principles-skill) that adds a Phase 0, "Delete First": before solving a problem, ask whether it should… | 1 | 0 |

@@ -1,6 +1,6 @@
 # GitHub starred repositories: skills & agents overview
 
-Captured 2026-12-03 from 5 GitHub star lists. Each list has its own folder; each repo note has a summary, a mermaid diagram and every skill/agent with its description.
+Captured 2026-12-03 from 5 GitHub star lists (updated 2026-12-09). Each list has its own folder; each repo note has a summary, a mermaid diagram and every skill/agent with its description.
 
 Skill counts exclude translated copies, tests and per-tool duplicates. Where a repo's skills/agents only help maintain that repo (archify, REA, career-ops agents), its summary says so.
 
@@ -9,10 +9,10 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | List | Repos | Skills | Agents |
 |---|---|---|---|
 | [Writing & video editing](writing-videoediting/README.md) | 8 | 192 | 3 |
-| [Coding like an engineer](coding-like-engineer/README.md) | 10 | 448 | 82 |
-| [UI/UX, diagrams & design](uiux-diagram-design/README.md) | 10 | 22 | 6 |
+| [Coding like an engineer](coding-like-engineer/README.md) | 12 | 450 | 82 |
+| [UI/UX, diagrams & design](uiux-diagram-design/README.md) | 12 | 33 | 9 |
 | [Saving tokens & agent workflows](save-tokens/README.md) | 7 | 230 | 46 |
-| [Research & understanding](research-and-understanding/README.md) | 7 | 24 | 18 |
+| [Research & understanding](research-and-understanding/README.md) | 11 | 61 | 18 |
 
 ## When to use what
 
@@ -22,6 +22,9 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | Turning a spec into an ordered plan | superpowers `writing-plans`, agent-skills `/plan`, mattpocock `to-tickets` |
 | Writing code with tests first | superpowers / agent-skills / mattpocock `tdd` |
 | Smallest possible change, no bloat | ponytail (`/ponytail lite/full/ultra`), karpathy-guidelines |
+| Should this even be built? | first-principles-skill (Phase 0 "Delete First") |
+| Agent keeps repeating the same mistakes in a repo | napkin |
+| End-to-end tests, driving a real browser | playwright (planner / generator / healer agents, `playwright-cli`) |
 | A hard bug | mattpocock `diagnosing-bugs`, superpowers `systematic-debugging`, code-review-graph `debug-issue` |
 | Reviewing a diff / PR | ponytail-review, agent-skills `code-reviewer` agent, gstack `/review`, code-review-graph `review-pr` |
 | Auditing a whole repo | ponytail-audit; security: cloudflare `security-audit`, agent-skills `security-auditor` |
@@ -39,11 +42,15 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | React UI with a component system | meta astryx, ui-ux-pro-max `ui-styling` (shadcn), 21st MCP (ready-made components) |
 | Critiquing or polishing a UI | unslop (fix AI-looking screens), impeccable `critique` / `polish`, ui-ux-pro-max `design-review` agent |
 | Interactive illustration for a hero | hairline |
+| UI in the style of a known brand | awesome-design-md (DESIGN.md files), ui-skills registry |
+| Copying an animation from a site or video | reanimate |
 | Making AI text sound human | humanizer |
 | Marketing copy, SEO, launch, emails | marketingskills |
 | Making a video from a prompt | OpenMontage (end-to-end), HyperFrames (HTML to MP4) |
 | Job applications | ai-job-search (CV / cover letter / interview), career-ops (scoring, H-1B) |
 | Recent news / trends on a topic | last30days |
+| Transcript / summary of a Douyin, Bilibili or XHS video | video-to-subtitle-summary-skill |
+| Turning a topic into a learning game | Game-Anything |
 | Content from social or Chinese platforms | Agent-Reach |
 | Scraping a hard website | Scrapling |
 | How does this app or binary work inside | REA |
@@ -75,6 +82,8 @@ flowchart LR
     coding_like_engineer_andrej_karpathy_skills["multica-ai/andrej-karpathy-skills"]
     coding_like_engineer_superpowers["obra/superpowers"]
     coding_like_engineer_code_review_graph["tirth8205/code-review-graph"]
+    coding_like_engineer_napkin["blader/napkin"]
+    coding_like_engineer_first_principles_skill["danyuchn/first-principles-skill"]
   end
   subgraph uiux_diagram_design["UI/UX, diagrams & design"]
     uiux_diagram_design_diagram_design["cathrynlavery/diagram-design"]
@@ -87,6 +96,8 @@ flowchart LR
     uiux_diagram_design_hallmark["Nutlope/hallmark"]
     uiux_diagram_design_magic_mcp["21st-dev/magic-mcp"]
     uiux_diagram_design_hairline["lucasmarkes/hairline"]
+    uiux_diagram_design_awesome_design_md["VoltAgent/awesome-design-md"]
+    uiux_diagram_design_playwright["microsoft/playwright"]
   end
   subgraph save_tokens["Saving tokens & agent workflows"]
     save_tokens_BMAD_METHOD["bmad-code-org/BMAD-METHOD"]
@@ -105,5 +116,9 @@ flowchart LR
     research_and_understanding_rea["morluto/rea"]
     research_and_understanding_last30days_skill["mvanhorn/last30days-skill"]
     research_and_understanding_Agent_Reach["Panniantong/Agent-Reach"]
+    research_and_understanding_video_to_subtitle_summary_skill["imlewc/video-to-subtitle-summary-skill"]
+    research_and_understanding_reanimate["NiazMorshed2007/reanimate"]
+    research_and_understanding_ui_skills["ibelick/ui-skills"]
+    research_and_understanding_Game_Anything["HKUDS/Game-Anything"]
   end
 ```

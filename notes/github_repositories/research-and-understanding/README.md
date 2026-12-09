@@ -13,3 +13,7 @@
 | [morluto/rea](rea.md) | REA, "Reverse Engineer Anything": one MCP server for reverse engineering native binaries, .NET/Java, Electron/JS apps, firmware and browser targets. It can also… | 6 | 0 |
 | [mvanhorn/last30days-skill](last30days-skill.md) | /last30days: an agent-led research engine for what happened in the last 30 days on a topic. It ranks findings by people's votes and engagement, and by predictio… | 1 | 0 |
 | [Panniantong/Agent-Reach](Agent-Reach.md) | Gives the agent read-only reach into platforms it can't normally use: Xiaohongshu, Bilibili, X, Reddit, YouTube subtitles, GitHub, V2EX, stock quotes, LinkedIn… | 1 | 0 |
+| [imlewc/video-to-subtitle-summary-skill](video-to-subtitle-summary-skill.md) | A Codex / Claude Code skill (Chinese-first) that turns Douyin, Xiaohongshu, Bilibili, X and YouTube videos, or local audio/video files, into transcripts, SRT su… | 1 | 0 |
+| [NiazMorshed2007/reanimate](reanimate.md) | Reverse-engineers an animation you like (from a live site, a screen recording, an mp4, a gif or a Lottie file) and rebuilds it in your codebase, then films the… | 1 | 0 |
+| [ibelick/ui-skills](ui-skills.md) | "Skills for Design Engineers": a registry and site (ui-skills.com) for UI skills (baseline UI, motion and others), rather than skills stored in this repo. You b… | 0 | 0 |
+| [HKUDS/Game-Anything](Game-Anything.md) | "Play Games. Learn Anything." A harness of 35 skills that has a coding agent build an original browser game whose outcomes follow the real rules of a subject (B… | 35 | 0 |
