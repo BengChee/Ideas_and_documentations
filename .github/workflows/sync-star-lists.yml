@@ -44,5 +44,5 @@ jobs:
           title: "Star list sync"
           body: |
             New or removed repos in the GitHub star lists.
-            See `notes/github_repositories/sync-report.md` for the list.
-          add-paths: notes/github_repositories/**
+            See `github_repositories/sync-report.md` for the list.
+          add-paths: github_repositories/**
