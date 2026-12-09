@@ -9,10 +9,10 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | List | Repos | Skills | Agents |
 |---|---|---|---|
 | [Writing & video editing](writing-videoediting/README.md) | 8 | 192 | 3 |
-| [Coding like an engineer](coding-like-engineer/README.md) | 12 | 450 | 82 |
+| [Coding like an engineer](coding-like-engineer/README.md) | 13 | 527 | 88 |
 | [UI/UX, diagrams & design](uiux-diagram-design/README.md) | 12 | 33 | 9 |
 | [Saving tokens & agent workflows](save-tokens/README.md) | 7 | 230 | 46 |
-| [Research & understanding](research-and-understanding/README.md) | 11 | 61 | 18 |
+| [Research & understanding](research-and-understanding/README.md) | 13 | 61 | 18 |
 
 ## When to use what
 
@@ -30,6 +30,7 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | Auditing a whole repo | ponytail-audit; security: cloudflare `security-audit`, agent-skills `security-auditor` |
 | Stack-specific review or build error (Go, Rust, Kotlin...) | ECC `<lang>-reviewer` / `<lang>-build-resolver` agents |
 | Big multi-phase project, long sessions | GSD core (fresh-context phases), BMAD (role agents), gstack (team) |
+| Running a team of agents with an org chart, budgets and approvals | paperclip |
 | Cutting token spend in chat | caveman (`/caveman`, `ultracave`), i-have-adhd for terse answers |
 | Cutting tokens in your own LLM app | headroom `compress()` |
 | Remembering context across sessions | claude-mem |
@@ -49,6 +50,8 @@ Skill counts exclude translated copies, tests and per-tool duplicates. Where a r
 | Making a video from a prompt | OpenMontage (end-to-end), HyperFrames (HTML to MP4) |
 | Job applications | ai-job-search (CV / cover letter / interview), career-ops (scoring, H-1B) |
 | Recent news / trends on a topic | last30days |
+| Downloading a video, audio or subtitles from a URL | yt-dlp |
+| Dictating text offline into any app | Handy |
 | Transcript / summary of a Douyin, Bilibili or XHS video | video-to-subtitle-summary-skill |
 | Turning a topic into a learning game | Game-Anything |
 | Content from social or Chinese platforms | Agent-Reach |
@@ -84,6 +87,7 @@ flowchart LR
     coding_like_engineer_code_review_graph["tirth8205/code-review-graph"]
     coding_like_engineer_napkin["blader/napkin"]
     coding_like_engineer_first_principles_skill["danyuchn/first-principles-skill"]
+    coding_like_engineer_paperclip["paperclipai/paperclip"]
   end
   subgraph uiux_diagram_design["UI/UX, diagrams & design"]
     uiux_diagram_design_diagram_design["cathrynlavery/diagram-design"]
@@ -120,5 +124,7 @@ flowchart LR
     research_and_understanding_reanimate["NiazMorshed2007/reanimate"]
     research_and_understanding_ui_skills["ibelick/ui-skills"]
     research_and_understanding_Game_Anything["HKUDS/Game-Anything"]
+    research_and_understanding_yt_dlp["yt-dlp/yt-dlp"]
+    research_and_understanding_Handy["cjpais/Handy"]
   end
 ```
