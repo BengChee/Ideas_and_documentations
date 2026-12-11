@@ -290,8 +290,7 @@ Possible reasons:
 
 **A:** Every generated summary is saved automatically as
 `notes\youtube\<Sanitized Video Title>.md` relative to the repository containing
-this skill. In this checkout, that is
-`C:\Users\bengchee\AI_learning\ideas\notes\youtube`.
+this skill.
 Existing files are preserved using a numbered suffix unless overwriting is
 approved. The full saved path is reported after writing.
 
